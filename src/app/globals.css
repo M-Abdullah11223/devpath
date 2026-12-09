@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+:root { color-scheme: dark; }
+
+@theme inline {
+  --color-background: #050706;
+  --color-foreground: #F2FFF5;
+  --color-muted: #A9B2AA;
+  --color-accent: #5FD07A;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html { scroll-behavior: smooth; background: #050706; }
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: #050706;
+  color: #F2FFF5;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+/* Liquid glass */
+.hero-glass {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: rgba(38, 43, 39, 0.16);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.42),
+    0 8px 30px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.hero-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,0.10) 43%, rgba(186,189,187,0.045) 50%, transparent 72%);
+  opacity: 0.8;
+}
+
+.hero-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(95, 208, 122, 0.12), transparent 45%),
+    radial-gradient(ellipse at 10% 90%, rgba(186, 189, 187, 0.055), transparent 40%);
+}
+
+.hero-glass:hover {
+  border-color: rgba(255, 255, 255, 0.30);
+  box-shadow:
+    0 35px 90px rgba(0, 0, 0, 0.48),
+    0 0 45px rgba(95, 208, 122, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.hero-glass-content { position: relative; z-index: 1; height: 100%; }
+
+/* Darker glass for course cards */
+.hero-glass.card-glass { background: rgba(5, 7, 6, 0.65); }
+
+/* Green button */
+.btn {
+  display: block;
+  text-align: center;
+  padding: 12px 20px;
+  border-radius: 14px;
+  border: 1px solid #5FD07A;
+  background: #2E9E4F;
+  color: #F2FFF5;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.btn:hover, .btn:active { background: #25853F; }
+
+:focus-visible { outline: 2px solid #5FD07A; outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-glass { transition: none; }
+}
+/* Lesson text */
+.lesson { line-height: 1.8; }
+.lesson h2 { margin-top: 2rem; font-size: 1.5rem; font-weight: 600; color: #5FD07A; }
+.lesson p, .lesson ul, .lesson ol, .lesson pre, .lesson table { margin-top: 1rem; }
+.lesson ul { list-style: disc; padding-left: 1.5rem; }
+.lesson ol { list-style: decimal; padding-left: 1.5rem; }
+.lesson code { font-family: var(--font-geist-mono), monospace; color: #5FD07A; }
+.lesson pre { overflow-x: auto; padding: 1rem; border-radius: 14px; background: #0C110D; line-height: 1.5; }
+.lesson table { display: block; overflow-x: auto; border-collapse: collapse; }
+.lesson th, .lesson td { border: 1px solid rgba(255,255,255,0.18); padding: 8px 12px; text-align: left; }
+
+/* ---- Pictures inside a lesson show as a glass card ---- */
+.lesson p:has(> img) {
+  margin: 1.5rem 0;
+  padding: 14px;
+  border-radius: 20px;
+  background: rgba(5, 7, 6, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+.lesson p:has(> img) img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+
+/* ---- Pictures inside a lesson show as a glass card ---- */
+.lesson p:has(> img) {
+  margin: 1.5rem 0;
+  padding: 14px;
+  border-radius: 20px;
+  background: rgba(5, 7, 6, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+.lesson p:has(> img) img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+
+/* ---- Pictures inside a lesson show as a glass card ---- */
+.lesson p:has(> img) {
+  margin: 1.5rem 0;
+  padding: 14px;
+  border-radius: 20px;
+  background: rgba(5, 7, 6, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+.lesson p:has(> img) img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+
+/* ---- Pictures inside a lesson show as a glass card ---- */
+.lesson p:has(> img) {
+  margin: 1.5rem 0;
+  padding: 14px;
+  border-radius: 20px;
+  background: rgba(5, 7, 6, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+.lesson p:has(> img) img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+
+/* ---- Pictures and diagrams: smaller and centered ---- */
+.lesson p:has(> img) {
+  width: fit-content;
+  max-width: min(100%, 744px);
+  margin: 1.75rem auto;
+  padding: 12px;
+  text-align: center;
+}
+.lesson p:has(> img) img {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+}
+
+/* Diagrams made with the Diagram block: card fits the diagram and sits in the middle */
+.lesson pre:has(> code.language-text) {
+  width: fit-content;
+  min-width: min(100%, 320px);
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 18px 26px;
+  overflow-x: auto;
+}
+
+/* ---- Picture card hugs the picture, centered ---- */
+.lesson p:has(> img) {
+  width: auto;
+  max-width: none;
+  margin: 1.75rem 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  text-align: center;
+}
+.lesson p:has(> img) img {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 720px);
+  max-height: 440px;
+  padding: 12px;
+  box-sizing: border-box;
+  object-fit: contain;
+  background: rgba(5, 7, 6, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 40px rgba(0, 0, 0, 0.4);
+}
