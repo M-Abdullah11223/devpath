@@ -45,7 +45,7 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <body className="min-h-screen flex flex-col">
-        {children}
+        <div className="relative isolate flex flex-1 flex-col">{children}</div>
       </body>
     </html>
   );

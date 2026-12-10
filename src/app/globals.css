@@ -254,3 +254,25 @@ body {
 @media (max-width: 1023px), (prefers-reduced-motion: reduce) {
   .shard { animation: none; will-change: auto; }
 }
+
+/* ---- Background shards: very slow drift, desktop only ---- */
+@keyframes drift-a {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to   { transform: translate3d(-18px, 14px, 0) rotate(1.2deg); }
+}
+@keyframes drift-b {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to   { transform: translate3d(16px, -12px, 0) rotate(-1.4deg); }
+}
+.shard {
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  will-change: transform;
+}
+.drift-a { animation-name: drift-a; }
+.drift-b { animation-name: drift-b; }
+
+@media (max-width: 1023px), (prefers-reduced-motion: reduce) {
+  .shard { animation: none; will-change: auto; }
+}
