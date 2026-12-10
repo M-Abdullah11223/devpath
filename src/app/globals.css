@@ -224,3 +224,11 @@ body {
   border-radius: 20px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 40px rgba(0, 0, 0, 0.4);
 }
+
+/* Phones: no live blur behind glass cards (keeps scrolling and touch fast) */
+@media (max-width: 767px) {
+  .hero-glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
