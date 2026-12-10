@@ -14,18 +14,69 @@ export default function CourseReader({ course }) {
   const [open, setOpen] = useState(false);
   const hash = useSyncExternalStore(subscribe, () => window.location.hash.slice(1), () => "");
 
-  const index = Math.max(0, course.lessons.findIndex((l) => l.id === hash));
+  const index = course.lessons.findIndex((l) => l.id === hash);
   const lesson = course.lessons[index];
   const previous = course.lessons[index - 1];
   const next = course.lessons[index + 1];
 
-  if (!lesson) return <p className="p-6">Lessons are coming soon.</p>;
+  if (course.lessons.length === 0) return <p className="p-6">Lessons are coming soon.</p>;
 
   const close = () => {
     setOpen(false);
     window.scrollTo(0, 0);
   };
 
+  /* ---------- Contents page: shown first, before any lesson is chosen ---------- */
+  if (!lesson) {
+    const chapters = course.chapters.filter((chapter) => chapter.lessons.length > 0);
+
+    return (
+      <div className="w-full px-3 pb-8 pt-4 md:px-6 md:py-6">
+        <div className="hero-glass card-glass rounded-3xl p-6 md:p-10">
+          <div className="hero-glass-content">
+            <p className="text-sm text-accent">{course.path}</p>
+            <h1 className="mt-1 text-3xl font-semibold md:text-5xl">{course.title}</h1>
+            {course.description && <p className="mt-3 max-w-3xl text-white">{course.description}</p>}
+            <p className="mt-3 text-sm text-muted">
+              {chapters.length} {chapters.length === 1 ? "chapter" : "chapters"} · {course.lessons.length}{" "}
+              {course.lessons.length === 1 ? "lesson" : "lessons"}
+            </p>
+            <a href={`#${course.lessons[0].id}`} onClick={close} className="btn mt-6 inline-block">
+              Start learning
+            </a>
+          </div>
+        </div>
+
+        <h2 className="mt-8 text-2xl font-semibold">Contents</h2>
+
+        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          {chapters.map((chapter) => (
+            <section key={chapter.title} className="hero-glass card-glass rounded-3xl p-5 md:p-6">
+              <div className="hero-glass-content">
+                <h3 className="text-xl font-semibold text-accent">{chapter.title}</h3>
+                <ul className="mt-3 grid gap-1">
+                  {chapter.lessons.map((item) => (
+                    <li key={item.id}>
+                      <a
+                        href={`#${item.id}`}
+                        onClick={close}
+                        className="flex items-center justify-between gap-3 rounded-xl px-3 py-2 hover:bg-white/10"
+                      >
+                        <span>{item.title}</span>
+                        <span className="text-accent">→</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  /* ---------- Lesson page ---------- */
   return (
     <div className="grid w-full grid-cols-1 px-3 pb-8 pt-4 md:grid-cols-[280px_minmax(0,1fr)] md:gap-5 md:px-6 md:py-6">
       <aside className="md:sticky md:top-4 md:self-start">
@@ -38,6 +89,9 @@ export default function CourseReader({ course }) {
         <div className={`fixed inset-x-3 bottom-4 z-40 md:static md:block ${open ? "block" : "hidden"}`}>
           <div className="hero-glass card-glass rounded-3xl p-4">
             <div className="hero-glass-content max-h-[60vh] overflow-y-auto md:max-h-[80vh]">
+              <a href="#" onClick={close} className="mb-2 block text-sm text-accent">
+                ← Contents
+              </a>
               <p className="text-lg font-bold">{course.title}</p>
               {course.chapters.map((chapter) => (
                 <div key={chapter.title} className="mt-4">
